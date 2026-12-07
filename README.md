@@ -46,7 +46,8 @@
 
 <!-- PROFILE_STATS_START -->
 
-[Public GitHub repositories and language statistics](https://github.com/10amr?tab=repositories)
+<img height="190" src="assets/github-stats.svg" alt="Public GitHub statistics" />
+<img height="190" src="assets/top-languages.svg" alt="Top languages by code bytes" />
 
 <!-- PROFILE_STATS_END -->
 
