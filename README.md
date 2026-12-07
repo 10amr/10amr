@@ -1,4 +1,6 @@
-# Hi, I'm Amr
+<div align="center">
+  <img src="assets/profile-header.svg" width="100%" alt="Hi, I’m Amr | Industrial Automation, Applied AI and Software Development" />
+</div>
 
 **Industrial Automation · Applied AI · Software Development**
 
@@ -46,8 +48,18 @@ If you'd like to try the Industrial AI Toolkit or contribute, start with the [pr
 
 <sub>Automatically refreshed daily with GitHub Actions. Statistics cover original public repositories; language percentages reflect source-code bytes, not proficiency.</sub>
 
+## 3D contribution graph
+
+<div align="center">
+
+<img src="assets/contribution-3d.svg" width="100%" alt="Isometric visualization of GitHub contribution activity" />
+
+</div>
+
+<sub>Based on the GitHub contribution calendar; refreshed daily.</sub>
+
 <details>
-<summary>Contribution activity</summary>
+<summary>Animated contribution snake</summary>
 
 <br/>
 
