@@ -1,0 +1,74 @@
+name: Refresh 3D contribution graph
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 5 * * *'
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/contribution-3d.yml
+permissions:
+  contents: write
+concurrency:
+  group: contribution-3d
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render contribution calendar as isometric SVG
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.request, datetime
+          query = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount}}}}}}"""
+          req = urllib.request.Request("https://api.github.com/graphql",
+              data=json.dumps({"query":query,"variables":{"login":os.environ["PROFILE_LOGIN"]}}).encode(),
+              headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Content-Type":"application/json"})
+          with urllib.request.urlopen(req,timeout=45) as res:
+              data=json.load(res)
+          if data.get("errors"):
+              raise RuntimeError(str(data["errors"]))
+          calendar=data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+          weeks=calendar["weeks"]
+          maximum=max((d["contributionCount"] for w in weeks for d in w["contributionDays"]),default=0)
+          parts=['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img">',
+                 '<title>GitHub contribution activity, last year, isometric view</title>',
+                 '<rect x="1" y="1" width="898" height="298" rx="14" fill="#0d1117" stroke="#30363d"/>',
+                 '<g font-family="Verdana,sans-serif"><text x="25" y="31" font-size="17" font-weight="bold" fill="#58a6ff">Contribution activity / 3D</text>',
+                 f'<text x="25" y="51" font-size="11" fill="#8b949e">{calendar["totalContributions"]} contributions · GitHub calendar · last year</text></g>']
+          def poly(points, fill):
+              return '<polygon points="'+' '.join(f'{x:.1f},{y:.1f}' for x,y in points)+'" fill="'+fill+'" stroke="#0d1117" stroke-width=".5"/>'
+          for i,w in enumerate(weeks):
+              for d in sorted(w["contributionDays"],key=lambda d:d["weekday"],reverse=True):
+                  j=d["weekday"]
+                  n=d["contributionCount"]
+                  x=70+i*14+j*6
+                  y=184-i*1.1+j*8
+                  h=2+75*(n/maximum)**.55 if n and maximum else 2
+                  a=(x,y-h); b=(x+10,y-2-h); c=(x+15,y+4-h); e=(x+5,y+6-h)
+                  top="#58a6ff" if n else "#21262d"
+                  right="#1f6feb" if n else "#151b23"
+                  front="#388bfd" if n else "#1b222c"
+                  parts.append(f'<g><title>{d["date"]}: {n} contributions</title>')
+                  parts.append(poly([b,c,(c[0],c[1]+h),(b[0],b[1]+h)],right))
+                  parts.append(poly([e,c,(c[0],c[1]+h),(e[0],e[1]+h)],front))
+                  parts.append(poly([a,b,c,e],top))
+                  parts.append('</g>')
+          parts.append('<g font-family="Verdana,sans-serif" font-size="10" fill="#8b949e"><text x="25" y="279">Older → Recent · Taller bars indicate more contributions</text></g></svg>')
+          out=pathlib.Path("assets/contribution-3d.svg")
+          out.parent.mkdir(exist_ok=True)
+          out.write_text("".join(parts)+"\n",encoding="utf-8")
+          PY
+      - name: Publish graph
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contribution-3d.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh 3D contribution graph"
+          git pull --rebase
+          git push
