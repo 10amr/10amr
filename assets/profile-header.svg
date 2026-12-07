@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-labelledby="title desc">
+<title id="title">Amr | Industrial Automation, Applied AI and Software Development</title>
+<desc id="desc">Dark engineering-inspired banner with a subtle animated signal.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1117"/><stop offset="1" stop-color="#17243a"/></linearGradient>
+ <linearGradient id="accent"><stop stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#58a6ff" stroke-opacity=".09"/></pattern>
+</defs>
+<rect x="1" y="1" width="898" height="208" rx="14" fill="url(#bg)" stroke="#30363d"/>
+<rect x="570" y="2" width="316" height="206" fill="url(#grid)" opacity=".8"/>
+<path d="M615 40h84l28 28h93 M594 165h90l29-29h118 M742 25v38m-28 79v33" stroke="#58a6ff" stroke-opacity=".24" fill="none" stroke-width="1.5"/>
+<g fill="none" stroke="url(#accent)" stroke-width="1.7">
+<path d="M651 91l64-34 64 34-64 34z M651 91v36l64 36 64-36V91 M715 125v38"/>
+<path d="M675 80l40 23 40-23 M675 139v-35m80 35v-35" opacity=".45"/>
+</g>
+<circle cx="715" cy="57" r="4" fill="#58a6ff"/>
+<circle cx="715" cy="57" r="4" fill="none" stroke="#58a6ff" opacity="0"><animate attributeName="r" values="4;15;4" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;0;0" dur="3s" repeatCount="indefinite"/></circle>
+<rect x="39" y="38" width="44" height="3" rx="1.5" fill="url(#accent)"/>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<text x="39" y="66" fill="#8b949e" font-size="12" letter-spacing="3">ENGINEERING / SOFTWARE</text>
+<text x="37" y="121" fill="#f0f6fc" font-size="49" font-weight="700">Hi, I'm Amr.</text>
+<text x="40" y="154" fill="#b9c9de" font-size="18">Industrial Automation · Applied AI</text>
+<text x="40" y="178" fill="#b9c9de" font-size="18">Software Development</text>
+</g>
+</svg>
