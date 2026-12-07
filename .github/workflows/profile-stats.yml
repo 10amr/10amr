@@ -1,0 +1,108 @@
+name: Refresh profile statistics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - .github/workflows/profile-stats.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate public GitHub statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import collections, html, json, os, pathlib, urllib.request
+
+          login = os.environ["PROFILE_LOGIN"]
+          def api(path):
+              req = urllib.request.Request(
+                  "https://api.github.com" + path,
+                  headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                           "Accept": "application/vnd.github+json",
+                           "X-GitHub-Api-Version": "2022-11-28"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return json.load(resp)
+
+          repos = []
+          page = 1
+          while True:
+              batch = api(f"/users/{login}/repos?type=owner&per_page=100&page={page}")
+              repos.extend(r for r in batch if not r["private"] and not r["fork"])
+              if len(batch) < 100:
+                  break
+              page += 1
+          languages = collections.Counter()
+          for repo in repos:
+              languages.update(api(f"/repos/{login}/{repo['name']}/languages"))
+
+          def card(title, rows, bars=False):
+              width, height = 350, 190
+              parts = [
+                  f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
+                  f'<title>{html.escape(title)}</title>',
+                  '<rect x="1" y="1" width="348" height="188" rx="12" fill="#0D1117" stroke="#30363D"/>',
+                  '<g font-family="Verdana, sans-serif">',
+                  f'<text x="19" y="30" fill="#58A6FF" font-size="16" font-weight="bold">{html.escape(title)}</text>']
+              colors = ["#58A6FF", "#F778BA", "#3FB950", "#D29922", "#A371F7"]
+              for i, (name, value) in enumerate(rows):
+                  y = 55 + i * 25
+                  label = html.escape(str(name))
+                  shown = f"{value:.1f}%" if bars else str(value)
+                  parts.extend([f'<text x="19" y="{y}" fill="#C9D1D9" font-size="12">{label}</text>',
+                                f'<text x="331" y="{y}" text-anchor="end" fill="#C9D1D9" font-size="12">{shown}</text>'])
+                  if bars:
+                      parts.extend([f'<rect x="19" y="{y+5}" width="312" height="4" rx="2" fill="#21262D"/>',
+                                    f'<rect x="19" y="{y+5}" width="{312*value/100:.2f}" height="4" rx="2" fill="{colors[i]}"/>'])
+              parts.append('</g></svg>')
+              return "".join(parts) + "\n"
+
+          total = sum(languages.values())
+          out = pathlib.Path("assets")
+          out.mkdir(exist_ok=True)
+          (out / "github-stats.svg").write_text(card("Public GitHub Stats", [
+              ("Original public repositories", len(repos)),
+              ("Total repository stars", sum(r["stargazers_count"] for r in repos)),
+              ("Total repository forks", sum(r["forks_count"] for r in repos)),
+              ("Languages detected", len(languages))
+          ]), encoding="utf-8")
+          (out / "top-languages.svg").write_text(card("Top Languages (by code bytes)",
+              [(lang, count / total * 100) for lang, count in languages.most_common(5)] if total else [("No language data", 0)], True), encoding="utf-8")
+          readme = pathlib.Path("README.md")
+          source = readme.read_text(encoding="utf-8")
+          start = "<!-- PROFILE_STATS_START -->"
+          end = "<!-- PROFILE_STATS_END -->"
+          if source.count(start) == 1 and source.count(end) == 1:
+              before, rest = source.split(start, 1)
+              _, after = rest.split(end, 1)
+              block = '\n\n<img height="190" src="assets/github-stats.svg" alt="Public GitHub statistics" />\n<img height="190" src="assets/top-languages.svg" alt="Top languages by code bytes" />\n\n'
+              readme.write_text(before + start + block + end + after, encoding="utf-8")
+          else:
+              raise RuntimeError("README statistics markers not found")
+          PY
+      - name: Publish updated cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/github-stats.svg assets/top-languages.svg README.md
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Refresh public profile statistics"
+          git push
