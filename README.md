@@ -44,8 +44,11 @@
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=10amr&show_icons=true&theme=radical&hide_border=true&bg_color=0D1117&title_color=58A6FF&icon_color=58A6FF&text_color=C9D1D9" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=10amr&layout=compact&theme=radical&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9" />
+<!-- PROFILE_STATS_START -->
+
+[Public GitHub repositories and language statistics](https://github.com/10amr?tab=repositories)
+
+<!-- PROFILE_STATS_END -->
 
 <br/>
 
@@ -59,12 +62,12 @@
 
 <div align="center">
 
-<a href="https://github.com/10amr?tab=repositories">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=10amr&repo=repo-one&theme=radical&hide_border=true&bg_color=0D1117" />
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=10amr&repo=repo-two&theme=radical&hide_border=true&bg_color=0D1117" />
-</a>
+| Project | Focus |
+| :--- | :--- |
+| [**Industrial AI Python Labs**](https://github.com/10amr/industrial-ai-python-labs) | Python tools for industrial sensor analysis and maintenance research |
+| [**Curling Platform Front-end**](https://github.com/10amr/Curling-Platform-Front-end) | Front-end development for a curling platform |
 
->  **Note:** Pin your favorite repositories on GitHub (Profile → Customize your pins) and replace `repo-one` / `repo-two` above with your actual repository names so these cards render correctly.
+[Explore all public repositories](https://github.com/10amr?tab=repositories)
 
 </div>
 
