@@ -1,46 +1,37 @@
-<div align="center">
+# Hi, I'm Amr
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=220&section=header&text=Hey%20there,%20I'm%20Amr%20%F0%9F%91%8B&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Industrial%20Automation%20Specialist%20%E2%80%A2%20Machine%20Learning%20%E2%80%A2%20Web%20Developer&descAlignY=58&descSize=18" width="100%"/>
+**Industrial Automation · Applied AI · Software Development**
 
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com/?lines=Industrial+Automation+Specialist;Machine+Learning+%26+Python;Web+Developer;Building+smart,+connected+systems;Welcome+to+my+profile!&font=Fira+Code&center=true&width=600&height=50&color=58A6FF&vCenter=true&size=24&pause=1200" alt="Typing SVG" />
-</a>
+I work at the intersection of industrial automation and software, with an interest in practical Python tools, sensor data analysis, machine learning, and web applications.
 
-<br/>
+My focus is on building understandable, reproducible solutions that connect industrial problems with modern software.
 
-<img src="https://komarev.com/ghpvc/?username=10amr&label=Profile%20Views&color=58a6ff&style=for-the-badge" alt="profile views"/>
+[Explore my repositories](https://github.com/10amr?tab=repositories) · [Collaborate on Industrial AI](https://github.com/10amr/industrial-ai-python-labs/contribute)
 
-</div>
+## Featured projects
 
-<br/>
+| Project | Overview | Resources |
+| :--- | :--- | :--- |
+| **Industrial AI Toolkit** | Experimental, dependency-free Python toolkit for detecting deviations from a healthy sensor baseline. Designed for learning and maintenance research, not validated production safety decisions. | [Repository](https://github.com/10amr/industrial-ai-python-labs) · [Toolkit docs](https://github.com/10amr/industrial-ai-python-labs/tree/main/industrial-ai-toolkit) · [v0.1.0 preview](https://github.com/10amr/industrial-ai-python-labs/releases/tag/v0.1.0) |
+| **Curling Game Analysis Platform** | React-based MVP for visualizing curling game statistics and exploring strategies. Video analysis currently uses mock data. | [Source code](https://github.com/10amr/Curling-Platform-Front-end) |
+| **Arabic RTL Userscript** | A separate userscript for Arabic right-to-left layout in ChatGPT. | [Source code](https://github.com/10amr/industrial-ai-python-labs/blob/main/chatgpt-rtl-fix.user.js) |
 
-##  About Me
+## Technical focus
 
--  Industrial Automation Specialist — designing and programming PLC/SCADA and control systems for real-world industrial processes.
--  AI Developer — building intelligent tools and automations powered by modern AI models.
--  Web Developer — crafting fast, modern, and beautifully designed websites and web apps.
--  I love bridging the gap between hardware automation and modern software to build smarter systems.
--  Reach out if you want to collaborate on automation, AI, or web projects!
+| Area | Technologies and interests |
+| :--- | :--- |
+| Industrial automation | PLC, SCADA, control systems, industrial sensor data |
+| Applied AI and data | Python, machine learning, anomaly detection, predictive maintenance |
+| Web development | React, Vite, Astro, Tailwind CSS, Sanity |
+| Development tools | Git, GitHub Actions, Cloudflare |
 
-<br/>
+## Open-source collaboration
 
-##  Tech Stack
+I'm particularly interested in reproducible examples, useful documentation, actionable bug reports, and practical feedback from developers, researchers, and automation engineers.
 
-<div align="center">
+If you'd like to try the Industrial AI Toolkit or contribute, start with the [project documentation](https://github.com/10amr/industrial-ai-python-labs/tree/main/industrial-ai-toolkit), [open issues](https://github.com/10amr/industrial-ai-python-labs/issues), or [contribution opportunities](https://github.com/10amr/industrial-ai-python-labs/contribute).
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
-![Sanity](https://img.shields.io/badge/Sanity-F03E2F?style=for-the-badge&logo=sanity&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
-
-</div>
-
-<br/>
-
-##  GitHub Stats
+## GitHub statistics
 
 <div align="center">
 
@@ -51,50 +42,19 @@
 
 <!-- PROFILE_STATS_END -->
 
-<br/>
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=10amr&theme=radical&hide_border=true&background=0D1117&stroke=58A6FF&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF" />
-
 </div>
 
-<br/>
+<sub>Automatically refreshed daily with GitHub Actions. Statistics cover original public repositories; language percentages reflect source-code bytes, not proficiency.</sub>
 
-##  Top Projects
-
-<div align="center">
-
-| Project | Focus |
-| :--- | :--- |
-| [**Industrial AI Python Labs**](https://github.com/10amr/industrial-ai-python-labs) | Python tools for industrial sensor analysis and maintenance research |
-| [**Curling Platform Front-end**](https://github.com/10amr/Curling-Platform-Front-end) | Front-end development for a curling platform |
-
-[Explore all public repositories](https://github.com/10amr?tab=repositories)
-
-</div>
+<details>
+<summary>Contribution activity</summary>
 
 <br/>
 
-##  Contribution Snake
+<img src="https://raw.githubusercontent.com/10amr/10amr/output/github-contribution-grid-snake-dark.svg" alt="GitHub contribution animation" />
 
-<div align="center">
+</details>
 
-<img src="https://raw.githubusercontent.com/10amr/10amr/output/github-contribution-grid-snake-dark.svg" alt="github contribution snake animation" />
+## Get in touch
 
-</div>
-
-<br/>
-
-##  Connect With Me
-
-<div align="center">
-
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)
-
-</div>
-
-<br/>
-
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=100&section=footer" width="100%"/>
-</div>
+For technical discussions, feedback, or collaboration, open an issue in the relevant repository or use the contact information available on [my GitHub profile](https://github.com/10amr).
